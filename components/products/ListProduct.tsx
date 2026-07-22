@@ -34,7 +34,7 @@ export default ({ data }: ListProductProps) => (
       <Filter />
       <div className="lg:col-span-3">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {data.products.map((item) => (
+          {(data.products ?? []).map((item) => (
             <Product item={item} key={item._id} />
           ))}
         </ul>

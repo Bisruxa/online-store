@@ -15,7 +15,10 @@ interface DATA {
 }
 
 export default async function ({ searchParams }: HomeProps) {
-  const { data } = await Get<DATA>(`product/?${stringifyQuery(searchParams)}`);
-
-  return <ListProduct data={data} />;
+  try {
+    const { data } = await Get<DATA>(`product/?${stringifyQuery(searchParams)}`);
+    return <ListProduct data={data ?? { products: [], count: 0, single: 3 }} />;
+  } catch {
+    return <ListProduct data={{ products: [], count: 0, single: 3 }} />;
+  }
 }

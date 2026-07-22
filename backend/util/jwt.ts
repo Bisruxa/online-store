@@ -1,10 +1,6 @@
 import { jwtVerify, SignJWT } from "jose";
-import { Types } from "mongoose";
 
-export async function sign(value: {
-  id: Types.ObjectId | string;
-  role: string;
-}) {
+export async function sign(value: { id: string; role: string }) {
   return await new SignJWT(value)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()

@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import COOKIES from "$utility/COOKIES";
 import { verify } from "$backend/util/jwt";
-import { Types } from "mongoose";
+
+const OBJECT_ID_RE = /^[a-f\d]{24}$/i;
 
 export async function middleware(req: NextRequest) {
   const { id, role } = await verify(req.cookies.get(COOKIES)?.value as string);
 
-  if (id && Types.ObjectId.isValid(id)) {
+  if (id && OBJECT_ID_RE.test(id)) {
     const admin = req.nextUrl.pathname.includes("/admin/");
     if (!admin) return NextResponse.next();
     if (role === "admin") return NextResponse.next();

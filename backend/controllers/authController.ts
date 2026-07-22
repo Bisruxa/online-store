@@ -13,7 +13,7 @@ export async function singup(
 ) {
   const user = await User.create(req.$data);
 
-  const jwt = await sign({ id: user._id, role: user.role });
+  const jwt = await sign({ id: user._id.toString(), role: user.role });
 
   setCookie(COOKIES, jwt, { req, res });
 
@@ -45,7 +45,7 @@ export async function singin(
     });
   }
 
-  const jwt = await sign({ id: user._id, role: user.role });
+  const jwt = await sign({ id: user._id.toString(), role: user.role });
 
   setCookie(COOKIES, jwt, { req, res });
 
